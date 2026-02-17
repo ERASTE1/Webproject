@@ -1,71 +1,100 @@
-html body{
-    height: 100%;
-    margin:0;
-    font-family: 'Roboto',sans-serif;
-}
 body{
-    background-color: rgb(78, 193, 40);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.container{
-    align-items:center;
-    justify-content:center;
+form{
+    width: 30%;
+    height: 60vh;
+    background-color: #444;
+    margin: 40px 40px;
+    font-family: sans-serif;
+    color: white;
+}
+form h2{
+    font-family: sans-serif;
+    color: white;
+}
+form input{
+    width: 90%;
+    height: 7vh;
+}
+form button{
+    width: 7vw;
+    height: 5vh;
+    float: left;
+    margin-left: 40px;
+}
+form label{
+    font-family: sans-serif;
+    color: white;
+    font-size: 20px;
+}
+
+
+
+.insert1{
+    width: 30%;
+    height: 80vh;
+    background-color: rgb(255, 255, 255);
+    align-content: center;
+}
+.insert1 form{
+    width: 95%;
+    height: 70vh;
+    text-align: center;
+}
+.insert1 form h2{
+    font-family: sans-serif;
+    color: white;
+}
+.insert1 form input{
+    width: 90%;
+    height: 6vh;
+}
+.insert1 form button{
+    width: 10vw;
+    height: 6vh;
+}
+
+.nav{
+    width: 100%;
+    height: 15vh;
+    background-color: #444;
+}
+.nav ul{
+    list-style: none;
     display: flex;
-    height: 100vh;
-}
-.form-ui{
-    background-color:orange;
-    border-radius:10px;
-    box-shadow:0 4x 12px,black;
-    width:80%;
-    max-width:300px;
-    padding: 30px 20px;
-}
-.form-ui h1{
-    text-align:center;
-    margin:0 0 10px;
-
+    font-family: sans-serif;
 
 }
-.form-ui .subtitle{
-    text-align:center;
-    color:aqua;
-    margin-bottom:20px;
+.nav ul li{
+    padding: 20px 20px;
 }
-.form-ui form label{
-    display:black;
-    margin:10px 0 5px;
-    color:black
-}
-.form-ui form input{
-    width:90%;
-    padding:10px;
-    margin-bottom:10px;
-    border:1px solid
-
-}
-.form-ui form button{
-    width:97%;
-    padding:12px;
-    margin-top:10px;
-    background-color: aquamarine;
-    color:brown;
-    font-size:16px;
-    font-weight: 500;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-
-}
-.form-ui .link{
-    display: flex;
-    justify-content:space-between ;
-    margin-top:15px;
-}
-.form-ui .link a{
-    font-size: 14px;
-    color:blue;
+.nav ul li a{
     text-decoration: none;
-    color:rgb(206, 31, 54);
-    
+    color: white;
+    font-size: large;
 }
 
+table{
+    margin: -450px 350px;
+    font-family: sans-serif;
+    background-color: #444;
+    width: 70%;
+}
+table tr th{
+    background-color: rgb(58, 171, 185);
+    height: 7vh;
+}
+table tr{
+    background: #c6e3e6;
+    height: 5vh;
+}
+table tr:nth-child(even){
+    background-color: rgb(255, 255, 255);
+    height: 5vh;
+}
+button{
+    border: none;
+}

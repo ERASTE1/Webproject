@@ -1,49 +1,51 @@
 <?php
 session_start();
-include"connect.php";
+include 'connection.php';
+if(isset($_POST['submit'])){
+    $username=$_POST['username'];
+    $pass=$_POST['password'];
 
-if(isset($_POST['login'])){
-   $email = $_POST['email'];
-   $password = $_POST['password'];
-   $sql ="SELECT* FROM users WHERE email='$email'";
-    $ency_pass= md5($password);
-    $sql ="SELECT * FROM users WHERE email='$email' AND password='$ency_pass'";
-   $result = mysqli_query($con,$sql);
-   if(mysqli_num_rows($result) == 1){
-    
-        $_SESSION['email'] = $email;
-        echo "<script>alert('Done');
-        window.location='index.php'</script>";
-    }else{
-           echo "<script>alert('Invalid Email or Password.');</script>";
+    $select="SELECT * FROM user WHERE username='$username' and password='$pass'";
+    $res=mysqli_query($conn,$select);
+    if($row=mysqli_fetch_assoc($res)){
+        if($row['password']==$pass){
+            $_SESSION['submit']=TRUE;
+            $_SESSION['user_id']=$row['user_id'];
+            echo "<script>alert('You are allowed to Continue'); self.location='index.php'; </script>";
+            //header("Location:index.php");
+        }
+        else{
+            echo "incorrect password";
+        }
     }
+    else{
+        echo "<script>alert('Sorry!! user not registered'); </script>";
+    }
+    
+}
 
-
-   }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <link rel="stylesheet" href="style.css">  
-    <title>smart door app</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
 </head>
 <body>
-    <div class="container">
-        <div class="form-ui">
-            <h1>Log IN Form</h1>
-            <p class="subtitle">Welcome to Smart Door</p>
-            <Form method="POST" action="#">
-             <label>Email Address</label>   
-                <input type="email" id="email" name="email">
-                <label>Password</label>
-                <input type="password" id="password" name="password">
-                <button tyoe="submit" name="login">Log In</button>
-</form>
-<div class="link"><a href="register.php">Register Here</div>
-</div>
-</div>
-    
+    <center>
+        <form action="login.php" method="post">
+            <br>
+            <h2>User  Login</h2>
+            <label for="">Username</label>
+            <input type="text" name="username"><br><br>
+            <label for="">Password</label>
+            <input type="password" name="password"><br><br>
+            <button name="submit">Login</button>
+            <a href="signup.php"><p><font color="pink">Register
+            </font></p></a>
+        </form>
+    </center>
 </body>
 </html>
